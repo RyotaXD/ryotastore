@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="RyotaStore — toko item Fish It (Roblox), jual item langka: Dark Megalodon Mutasi, Ruby Gemstone, Runic Enchant Stone, Withering Core, Tribunal Core, Evolved Enchant Stone. Order via WhatsApp, bayar DANA 082375069658 atau transfer SeaBank, serah terima di dalam game." />
+<meta name="description" content="RyotaStore — toko item Fish It (Roblox), jual item langka: Dark Megalodon Mutasi, Ruby Gemstone, Runic Enchant Stone, Withering Core, Tribunal Core, Evolved Enchant Stone. Pilih item dan jumlah di kalkulator untuk melihat invoice, bayar via DANA atau SeaBank, serah terima di dalam game." />
 <link rel="icon" href="data:," />
 <title>RyotaStore — Toko Item Fish It (Roblox)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -334,6 +334,43 @@
   .order-bar .btn-wa{margin-left:auto;padding:13px 22px;font-size:15.5px;white-space:nowrap;min-height:50px}
   @media (max-width:420px){.order-bar .nama{display:none}.order-bar .harga{font-size:23px}.order-bar .btn-wa{padding:13px 15px;font-size:14.5px}}
 
+
+  /* ===== invoice (muncul setelah buyer memilih item, jumlah, metode) ===== */
+  #calc-order{border:0;cursor:pointer;font-family:inherit}
+  #calc-order:disabled{cursor:not-allowed}
+  .pay-card .btn-ke-kalkulator{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 20px;border-radius:8px;border:1px solid var(--cyan);color:var(--cyan-soft);font-weight:800;font-size:15.5px;text-decoration:none;text-align:center}
+  .pay-card .btn-ke-kalkulator:hover{background:rgba(34,199,232,.09)}
+  .invoice-overlay{position:fixed;inset:0;z-index:110;background:rgba(3,8,13,.88);display:none;align-items:flex-end;justify-content:center;padding:0}
+  .invoice-overlay.buka{display:flex}
+  @media (min-width:640px){.invoice-overlay{align-items:center;padding:24px}}
+  .invoice-panel{position:relative;background:var(--bg2);border:1px solid var(--line2);border-radius:14px 14px 0 0;width:100%;max-width:540px;max-height:94svh;overflow-y:auto;
+    padding:26px 22px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .invoice-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;border-radius:14px 14px 0 0;
+    background:repeating-linear-gradient(-45deg,var(--cyan) 0 12px,#0a2b3a 12px 24px)}
+  @media (min-width:640px){.invoice-panel{border-radius:14px;padding-bottom:26px}}
+  .invoice-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:4px}
+  .invoice-toko{margin:0 0 4px;font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  .invoice-toko b{color:var(--cyan)}
+  .invoice-panel h2{font-size:38px;margin:0}
+  .invoice-tutup{flex:none;width:44px;height:44px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer;line-height:1}
+  .invoice-sub{margin:8px 0 18px;color:var(--muted);font-size:14.5px}
+  .invoice-rincian{margin:0;border-top:1px dashed var(--line2)}
+  .invoice-rincian .rincian{padding:11px 0}
+  .invoice-rincian dd{text-align:right}
+  .invoice-rincian dd small{display:block;font-weight:700;font-size:12px;color:#3ecf8e}
+  .invoice-total{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0 4px}
+  .invoice-total .label{font-size:11.5px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--red)}
+  .invoice-total .nominal{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(42px,10vw,56px);line-height:1;color:#fff;word-break:break-word;text-align:right}
+  .invoice-panel .rekening{margin:16px 0 12px}
+  .invoice-panel .btn-salin{width:100%}
+  .invoice-langkah{margin:18px 0 0;padding-left:20px;color:var(--muted);font-size:14.5px}
+  .invoice-langkah li{margin-bottom:7px}
+  .invoice-langkah b{color:#d9ecf4}
+  .invoice-aksi{display:grid;gap:10px;margin-top:20px}
+  .invoice-aksi .btn-wa{width:100%}
+  .btn-kembali{min-height:52px;padding:13px 20px;border-radius:8px;border:1px solid var(--line2);background:none;color:var(--cyan-soft);font:inherit;font-weight:700;font-size:15.5px;cursor:pointer}
+  .btn-kembali:hover{border-color:var(--cyan);color:#fff}
+
   /* ===== panel atur harga ===== */
   .editor-overlay{position:fixed;inset:0;z-index:100;background:rgba(3,8,13,.85);display:none;align-items:flex-end;justify-content:center;padding:0}
   .editor-overlay.buka{display:flex}
@@ -416,7 +453,7 @@
         <a class="btn-katalog" href="#katalog">Lihat Katalog</a>
       </div>
       <ul class="hero-trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7h13M8 7l3-3M8 7l3 3M16 17H3m13 0-3-3m3 3-3 3"/></svg>Trade via private server</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pengiriman instan, maks 1 jam</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Garansi item sampai / uang kembali</li></ul>
-      <p class="hero-note">📌 Bayar bisa DANA 082375069658 atau SeaBank a.n. BAYU PUTRA TAMA, nggak ada biaya admin tambahan. Oh iya, akun kakak minimal level 20 ya biar bisa trade.</p>
+      <p class="hero-note">📌 Bayar bisa DANA atau SeaBank, nggak ada biaya admin tambahan. Nomor tujuannya muncul di invoice setelah kakak pilih item, jumlah, dan metode bayar di kalkulator ya. Oh iya, akun kakak minimal level 20 ya biar bisa trade.</p>
     </div>
     <div class="hero-art">
       <svg class="hiu" viewBox="0 0 560 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Siluet vektor Dark Megalodon">
@@ -474,7 +511,7 @@
       <div><b>Instan</b>maks 1 jam</div>
       <div><b>Garansi</b>item sampai</div>
     </div>
-    <p class="seller-pay">💳 Pembayaran cuma dua ya kak: <b>DANA 082375069658</b> atau <b>SeaBank 901715218440 a.n. BAYU PUTRA TAMA</b>. Nggak ada nomor lain, jadi kalau ada yang ngaku-ngaku admin RyotaStore pakai nomor berbeda, itu bukan kami — hati-hati penipuan ya.</p>
+    <p class="seller-pay">💳 Pembayaran via <b>DANA</b> atau <b>SeaBank</b> ya kak, tanpa biaya admin. Nomor tujuannya <b>tidak ditampilkan di halaman ini</b> — nomornya baru muncul di <b>invoice</b> setelah kakak menentukan item, jumlah, dan metode bayar di kalkulator. Kalau ada yang ngaku-ngaku admin RyotaStore dan ngasih nomor tujuan lewat chat, jangan langsung percaya ya — cocokkan dulu dengan nomor di invoice kakak.</p>
   </div>
 
   <section id="katalog" aria-labelledby="katalog-judul">
@@ -704,7 +741,7 @@
 
   <section id="kalkulator" aria-labelledby="kalkulator-judul">
     <h2 id="kalkulator-judul">Kalkulator <span class="accent">Bayar</span></h2>
-    <p class="lede">Biar nggak bingung ngitung sendiri kak 😄 Pilih item/variannya, atur jumlahnya, total bayarnya langsung keluar di samping. Kalau jumlahnya nyampe minimum borongan, harga satuannya otomatis turun sendiri — coba aja geser jumlahnya.</p>
+    <p class="lede">Biar nggak bingung ngitung sendiri kak 😄 Pilih item/variannya, atur jumlahnya, total bayarnya langsung keluar di samping. Kalau jumlahnya nyampe minimum borongan, harga satuannya otomatis turun sendiri — coba aja geser jumlahnya. Sudah mantap pilihannya? Klik <b>Buat Invoice</b>, nanti invoice-nya tampil berisi total bayar dan nomor tujuan sesuai metode yang kakak pilih.</p>
     <div class="calc">
       <div class="calc-form">
         <div class="calc-field">
@@ -759,11 +796,11 @@
           <div class="metode">
             <label>
               <input type="radio" name="calc-metode" value="dana" checked />
-              <span>Transfer DANA<small>ke 082375069658 · tanpa biaya admin</small></span>
+              <span>Transfer DANA<small>nomor tujuan muncul di invoice · tanpa biaya admin</small></span>
             </label>
             <label>
               <input type="radio" name="calc-metode" value="seabank" />
-              <span>Transfer SeaBank<small>tanpa biaya admin</small></span>
+              <span>Transfer SeaBank<small>nomor tujuan muncul di invoice · tanpa biaya admin</small></span>
             </label>
           </div>
         </fieldset>
@@ -781,39 +818,38 @@
           <span class="label">Total Bayar</span>
           <span class="nominal" id="r-total">Rp13.000</span>
         </div>
-        <a class="btn-wa" id="calc-order" href="https://wa.me/62895428421402" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Order Sekarang</a>
-        <p class="calc-note">Klik tombolnya, pesan WhatsApp-nya sudah keisi item, jumlah, sama totalnya — kakak tinggal kirim. Nanti admin konfirmasi stok dulu sebelum kakak bayar ya.</p>
+        <button class="btn-wa" id="calc-order" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>Buat Invoice</button>
+        <p class="calc-note">Klik <b>Buat Invoice</b> setelah item, jumlah, dan metode bayarnya dipilih — invoice-nya langsung tampil di sini, lengkap dengan nomor tujuan transfernya. Habis transfer, konfirmasi lewat WhatsApp dari invoice itu sambil kirim bukti transfernya ya kak.</p>
       </div>
     </div>
   </section>
 
   <section id="pembayaran" aria-labelledby="pembayaran-judul">
     <h2 id="pembayaran-judul">Pembayaran</h2>
-    <p class="lede">Bayarnya setelah order dikonfirmasi admin di WhatsApp ya kak, jangan transfer duluan sebelum stoknya dipastikan ada 🙏 Nominalnya sesuai total kalkulator, pilih aja mau DANA atau SeaBank.</p>
+    <p class="lede">RyotaStore menerima pembayaran via <b>DANA</b> dan <b>SeaBank</b>, dua-duanya tanpa biaya admin kak. Nomor tujuannya sengaja tidak ditampilkan di halaman ini — nomornya baru muncul di <b>invoice</b> setelah kakak memilih item, jumlah, dan metode bayar di kalkulator di atas. Jadi transfernya cukup ikuti invoice kakak sendiri ya 🙏</p>
     <div class="pay-grid">
       <article class="pay-card">
         <h3>Transfer <span class="accent">DANA</span></h3>
-        <p>Transfer ke nomor DANA admin yang ini ya kak, nominalnya samakan dengan total kalkulator:</p>
+        <p>Pilih metode DANA di kalkulator, lalu klik Buat Invoice. Nomor DANA tujuannya tampil di invoice itu, lengkap dengan tombol salin biar nggak salah ketik.</p>
         <div class="rekening">
           <span class="rek-label">Nomor DANA</span>
-          <span class="rek-nomor">082375069658</span>
+          <span class="rek-nama">Muncul di invoice setelah memilih item</span>
         </div>
-        <button class="btn-salin" id="salin-dana" type="button" data-salin="082375069658">Salin Nomor</button>
-        <p class="pay-note">Dicek lagi nomornya <b>082375069658</b> sebelum pencet kirim ya kak ⚠️</p>
+        <a class="btn-ke-kalkulator" href="#kalkulator">Pilih Item &amp; Buat Invoice</a>
+        <p class="pay-note">Nominal transfernya samakan persis dengan total di invoice ya kak.</p>
       </article>
       <article class="pay-card">
         <h3>Transfer <span class="accent">SeaBank</span></h3>
-        <p>Kalau lebih nyaman pakai bank, transfer ke SeaBank admin di bawah ini kak:</p>
+        <p>Lebih nyaman pakai bank? Pilih metode SeaBank di kalkulator, lalu klik Buat Invoice. Nomor rekening dan nama penerimanya tampil di invoice itu.</p>
         <div class="rekening">
           <span class="rek-label">Nomor Rekening SeaBank</span>
-          <span class="rek-nomor">901715218440</span>
-          <span class="rek-nama">a.n. BAYU PUTRA TAMA</span>
+          <span class="rek-nama">Muncul di invoice setelah memilih item</span>
         </div>
-        <button class="btn-salin" id="salin-rek" type="button" data-salin="901715218440">Salin Nomor</button>
-        <p class="pay-note">Nama penerima yang muncul harus <b>BAYU PUTRA TAMA</b> ya kak, kalau beda jangan diteruskan.</p>
+        <a class="btn-ke-kalkulator" href="#kalkulator">Pilih Item &amp; Buat Invoice</a>
+        <p class="pay-note">Nama penerima yang muncul harus sama persis dengan yang tertulis di invoice ya kak, kalau beda jangan diteruskan.</p>
       </article>
     </div>
-    <p class="pay-reminder">Udah bayar kak? <b>Langsung kirim bukti transfer + username Roblox kakak ke WhatsApp admin</b> ya, biar ordernya langsung diproses dan kita janjian trade di private server. Username-nya dicek sekali lagi, jangan sampai ada huruf yang ketuker ⚠️ <a href="https://wa.me/62895428421402?text=Halo%20bang%2C%20saya%20sudah%20bayar.%20Ini%20bukti%20transfernya%3A" target="_blank" rel="noopener">Kirim Bukti ke Admin</a></p>
+    <p class="pay-reminder">Sudah transfer sesuai invoice kak? <b>Langsung konfirmasi lewat WhatsApp sambil kirim bukti transfer + username Roblox kakak</b> ya, biar ordernya langsung diproses dan kita janjian trade di private server. Username-nya dicek sekali lagi, jangan sampai ada huruf yang ketuker ⚠️ <a href="https://wa.me/62895428421402?text=Halo%20bang%2C%20saya%20sudah%20bayar.%20Ini%20bukti%20transfernya%3A" target="_blank" rel="noopener">Kirim Bukti ke Admin</a></p>
   </section>
 
   <section id="syarat" aria-labelledby="cara">
@@ -830,15 +866,15 @@
       <div class="step">
         <div class="step-num">02</div>
         <div>
-          <h3>Chat admin dulu, jangan langsung transfer</h3>
-          <p>Klik tombol order, kakak langsung masuk ke <b>WhatsApp admin</b> dengan pesan yang sudah keisi item, jumlah, dan totalnya. Kirim aja, tunggu admin <b>konfirmasi stok</b> dulu baru bayar ya kak.</p>
+          <h3>Buat invoice-nya dulu</h3>
+          <p>Di kalkulator, tentukan <b>item/varian, jumlah, dan metode bayar</b> (DANA atau SeaBank), lalu klik <b>Buat Invoice</b>. Invoice-nya langsung tampil berisi rincian order, total bayar, dan <b>nomor tujuan transfer</b> sesuai metode pilihan kakak.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">03</div>
         <div>
-          <h3>Bayar ke DANA / SeaBank</h3>
-          <p>Bayar sesuai total kalkulator ke <b>DANA 082375069658</b> atau <b>SeaBank 901715218440 a.n. BAYU PUTRA TAMA</b>. Nggak ada biaya admin. Nomor sama nama penerimanya dicek lagi sebelum kirim ⚠️</p>
+          <h3>Transfer sesuai invoice</h3>
+          <p>Transfer persis sebesar <b>total di invoice</b> ke nomor tujuan yang tampil di invoice kakak. Nggak ada biaya admin. Nomor dan nama penerimanya dicek lagi sebelum pencet kirim ya ⚠️</p>
         </div>
       </div>
       <div class="step">
@@ -865,7 +901,7 @@
         <li><b>Garansi:</b> kalau item gagal dikirim / nggak sampai ke akun kakak karena kesalahan admin, uang kakak <b>kembali penuh</b> atau diganti item yang sama, sesuai kesepakatan di chat. Tenang aja kak.</li>
         <li><b>Username salah ketik</b> dari pembeli bukan tanggung jawab admin, jadi tolong dicek ulang sebelum dikirim. Kalau sadar salah sebelum trade dilakukan, langsung chat admin biar dibetulkan — selama item belum ter-trade masih bisa dibantu kok.</li>
         <li><b>Jam operasional:</b> toko buka <b>tiap hari</b>, chat dibalas secepatnya pas admin online. Order yang masuk pas admin lagi offline diproses begitu online lagi, urut dari yang bayar duluan.</li>
-        <li><b>Pembayaran cuma ke dua tujuan ini:</b> DANA 082375069658 dan SeaBank 901715218440 a.n. BAYU PUTRA TAMA. Di luar itu bukan kami ya kak, hati-hati penipuan yang ngaku-ngaku admin.</li>
+        <li><b>Pembayaran cuma via DANA atau SeaBank,</b> dan nomor tujuan resminya hanya yang tampil di <b>invoice</b> kakak setelah memilih item, jumlah, dan metode bayar di kalkulator. Nomor yang dikasih orang lain lewat chat jangan langsung dipercaya — cocokkan dulu dengan invoice kakak, hati-hati penipuan yang ngaku-ngaku admin.</li>
         <li>Admin <b>nggak akan pernah minta password</b> atau data login kakak. Trade cukup pakai username + private server. Kalau ada yang minta password, itu penipu ⚠️</li>
       </ul>
     </div>
@@ -877,7 +913,7 @@
 
     <details>
       <summary>Aman nggak sih beli di sini kak?</summary>
-      <p class="jawab">Aman kak, tenang aja 🙏 Bayarnya cuma ke <b>DANA 082375069658</b> atau <b>SeaBank 901715218440 a.n. BAYU PUTRA TAMA</b>, dan serah terimanya trade langsung di dalam game — kakak lihat sendiri itemnya pindah ke inventory. Ada <b>garansi</b> juga: item nggak sampai karena kesalahan admin, uang kembali penuh atau diganti item yang sama. Admin juga nggak akan minta password kakak, kalau ada yang minta itu penipu ⚠️</p>
+      <p class="jawab">Aman kak, tenang aja 🙏 Bayarnya via <b>DANA atau SeaBank</b> ke nomor tujuan yang tampil di <b>invoice</b> kakak sendiri, dan serah terimanya trade langsung di dalam game — kakak lihat sendiri itemnya pindah ke inventory. Ada <b>garansi</b> juga: item nggak sampai karena kesalahan admin, uang kembali penuh atau diganti item yang sama. Admin juga nggak akan minta password kakak, kalau ada yang minta itu penipu ⚠️</p>
     </details>
     <details>
       <summary>Berapa lama itemnya sampai?</summary>
@@ -897,11 +933,11 @@
     </details>
     <details>
       <summary>Bayarnya bisa pakai apa aja?</summary>
-      <p class="jawab">Dua pilihan kak: <b>DANA ke 082375069658</b> atau <b>transfer SeaBank ke 901715218440 a.n. BAYU PUTRA TAMA</b>. Dua-duanya tanpa biaya admin, jadi yang dibayar persis total di kalkulator. Tombol salin nomornya ada di bagian Pembayaran biar nggak salah ketik. Habis bayar jangan lupa kirim bukti + username Roblox-nya ya.</p>
+      <p class="jawab">Dua pilihan kak: <b>DANA</b> atau <b>transfer SeaBank</b>. Dua-duanya tanpa biaya admin, jadi yang dibayar persis total di kalkulator. Nomor tujuannya tidak ditampilkan di halaman toko — nomornya baru muncul di <b>invoice</b> setelah kakak memilih item, jumlah, dan metode bayar di kalkulator, lengkap dengan tombol salin biar nggak salah ketik. Habis transfer, konfirmasi lewat WhatsApp dari invoice itu sambil kirim bukti + username Roblox-nya ya.</p>
     </details>
     <details>
       <summary>Kalau stok item yang aku mau habis gimana?</summary>
-      <p class="jawab">Angka stok di kartu katalog itu <b>stok ready beneran</b> kak, dan siapa bayar duluan dia yang dapat — stok nggak bisa di-keep tanpa pembayaran. Kalau item incaran kakak habis, chat aja tanya kapan restock, atau ambil varian lain yang masih ready. Pokoknya <b>jangan transfer dulu sebelum stok dikonfirmasi admin</b> di chat ya 🙏</p>
+      <p class="jawab">Angka stok di kartu katalog itu <b>stok ready beneran</b> kak, dan siapa bayar duluan dia yang dapat — stok nggak bisa di-keep tanpa pembayaran. Kalau item incaran kakak habis, chat aja tanya kapan restock, atau ambil varian lain yang masih ready. Pokoknya transfernya ikuti <b>invoice dari kalkulator</b> ya kak, dan kalau ragu stoknya masih ada atau nggak, chat admin dulu aja 🙏</p>
     </details>
     <details>
       <summary>Username-ku salah ketik, gimana dong?</summary>
@@ -954,6 +990,45 @@
   </div>
 </div>
 
+
+<div class="invoice-overlay" id="invoice" role="dialog" aria-modal="true" aria-labelledby="invoice-judul" hidden>
+  <div class="invoice-panel">
+    <div class="invoice-head">
+      <div>
+        <p class="invoice-toko"><b>RyotaStore</b> · Invoice Order</p>
+        <h2 id="invoice-judul">Invoice</h2>
+      </div>
+      <button class="invoice-tutup" id="tutup-invoice" type="button" aria-label="Tutup invoice">&times;</button>
+    </div>
+    <p class="invoice-sub">Ini invoice order kakak. Transfer sesuai total di bawah ini ke nomor tujuan yang tampil, lalu konfirmasi lewat WhatsApp sambil kirim bukti transfernya ya 🙏</p>
+    <dl class="invoice-rincian">
+      <div class="rincian"><dt>Item</dt><dd id="inv-item">-</dd></div>
+      <div class="rincian"><dt>Jumlah</dt><dd id="inv-jumlah">-</dd></div>
+      <div class="rincian"><dt>Harga satuan</dt><dd id="inv-harga">-</dd></div>
+      <div class="rincian"><dt>Metode bayar</dt><dd id="inv-metode">-</dd></div>
+    </dl>
+    <div class="invoice-total">
+      <span class="label">Total Bayar</span>
+      <span class="nominal" id="inv-total">Rp0</span>
+    </div>
+    <div class="rekening">
+      <span class="rek-label" id="inv-tujuan-label">Nomor Tujuan</span>
+      <span class="rek-nomor" id="inv-nomor"></span>
+      <span class="rek-nama" id="inv-nama" hidden></span>
+    </div>
+    <button class="btn-salin" id="salin-invoice" type="button" data-salin="">Salin Nomor</button>
+    <ol class="invoice-langkah">
+      <li>Transfer <b>persis sebesar total bayar</b> di atas ke nomor tujuan ini. Dicek lagi nomor dan nama penerimanya sebelum pencet kirim ya kak ⚠️</li>
+      <li>Habis transfer, klik <b>Konfirmasi via WhatsApp</b> di bawah, lalu kirim <b>bukti transfer + username Roblox</b> kakak di chat.</li>
+      <li>Admin proses ordernya dan kita janjian trade di private server. Estimasi kirim instan, maks 1 jam selama admin online.</li>
+    </ol>
+    <div class="invoice-aksi">
+      <a class="btn-wa" id="invoice-wa" href="https://wa.me/62895428421402" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Konfirmasi via WhatsApp</a>
+      <button class="btn-kembali" id="invoice-kembali" type="button">Kembali — Ubah Pilihan</button>
+    </div>
+  </div>
+</div>
+
 <div class="order-bar">
   <div class="order-bar-inner">
     <div class="info">
@@ -968,6 +1043,12 @@
 <script>
 (function () {
   var WA = '62895428421402';
+
+  // Tujuan pembayaran: hanya ditampilkan di invoice, sesuai metode yang dipilih buyer.
+  var PEMBAYARAN = {
+    dana: { label: 'Transfer DANA', tujuanLabel: 'Nomor DANA', nomor: ['0823', '7506', '9658'].join(''), atasNama: '' },
+    seabank: { label: 'Transfer SeaBank', tujuanLabel: 'Nomor Rekening SeaBank', nomor: ['9017', '1521', '8440'].join(''), atasNama: 'a.n. BAYU PUTRA TAMA' }
+  };
 
   // Item dasar: [0] hero/unggulan, [1..6] kartu katalog sesuai urutan tampil.
   // harga = harga ecer per biji; boronganMin/boronganHarga = harga borongan per biji.
@@ -1080,6 +1161,7 @@
   var stokNote = document.getElementById('calc-stok');
   var boronganNote = document.getElementById('r-borongan');
   var metodeEls = document.querySelectorAll('input[name="calc-metode"]');
+  var pesanan = null; // pilihan terakhir di kalkulator, dipakai untuk invoice
 
   // Simpan isi asli tombol order supaya bisa dipulihkan dari keadaan Stok Habis.
   var tombolOrder = [heroBtn];
@@ -1262,8 +1344,8 @@
       stokNote.textContent = 'Semua item sedang habis stok.';
       minusBtn.disabled = true;
       plusBtn.disabled = true;
-      orderBtn.removeAttribute('href');
-      orderBtn.setAttribute('aria-disabled', 'true');
+      pesanan = null;
+      orderBtn.disabled = true;
       orderBtn.classList.add('btn-habis');
       orderBtn.textContent = 'Stok Habis';
       return;
@@ -1298,13 +1380,17 @@
     plusBtn.disabled = qty >= info.stok;
 
     orderBtn.classList.remove('btn-habis');
-    orderBtn.removeAttribute('aria-disabled');
+    orderBtn.disabled = false;
     orderBtn.innerHTML = orderBtn.getAttribute('data-isi-asli');
-    var metodeTeks = metode === 'dana' ? 'Transfer DANA (082375069658)' : 'Transfer SeaBank';
+    var metodeTeks = PEMBAYARAN[metode].label;
     var pesan = 'Halo bang, saya mau order ' + info.nama + ' x' + qty + ' (Fish It). ' +
       'Harga satuan: ' + rupiah(hargaSatuan) + (boronganAktif ? ' (harga borongan)' : '') + '. ' +
-      'Metode bayar: ' + metodeTeks + '. Total bayar: ' + rupiah(total) + '. Stoknya masih ada?';
-    orderBtn.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(pesan);
+      'Metode bayar: ' + metodeTeks + '. Total bayar: ' + rupiah(total) + '. ' +
+      'Saya transfer sesuai invoice, ini bukti transfernya:';
+    pesanan = {
+      nama: info.nama, qty: qty, hargaSatuan: hargaSatuan, boronganAktif: boronganAktif,
+      total: total, metode: metode, linkWa: 'https://wa.me/' + WA + '?text=' + encodeURIComponent(pesan)
+    };
   }
 
   itemEl.addEventListener('change', function () { qtyEl.value = 1; hitung(); });
@@ -1328,6 +1414,52 @@
   document.querySelectorAll('.varian-select').forEach(function (select) {
     select.addEventListener('change', render);
   });
+
+  // --- Invoice: tampil setelah buyer memilih item, jumlah, dan metode bayar ---
+  var invoiceEl = document.getElementById('invoice');
+  function bukaInvoice() {
+    if (!pesanan) return;
+    var bayar = PEMBAYARAN[pesanan.metode];
+    document.getElementById('inv-item').textContent = pesanan.nama;
+    document.getElementById('inv-jumlah').textContent = pesanan.qty + ' biji';
+    document.getElementById('inv-harga').innerHTML = rupiah(pesanan.hargaSatuan) +
+      (pesanan.boronganAktif ? '<small>harga borongan</small>' : '');
+    document.getElementById('inv-metode').textContent = bayar.label;
+    document.getElementById('inv-total').textContent = rupiah(pesanan.total);
+    document.getElementById('inv-tujuan-label').textContent = bayar.tujuanLabel;
+    document.getElementById('inv-nomor').textContent = bayar.nomor;
+    var namaEl = document.getElementById('inv-nama');
+    namaEl.textContent = bayar.atasNama;
+    namaEl.hidden = !bayar.atasNama;
+    var salinBtn = document.getElementById('salin-invoice');
+    salinBtn.setAttribute('data-salin', bayar.nomor);
+    salinBtn.textContent = 'Salin Nomor';
+    salinBtn.classList.remove('tersalin');
+    document.getElementById('invoice-wa').href = pesanan.linkWa;
+    invoiceEl.hidden = false;
+    invoiceEl.classList.add('buka');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('tutup-invoice').focus();
+  }
+  function tutupInvoice() {
+    invoiceEl.classList.remove('buka');
+    invoiceEl.hidden = true;
+    document.body.style.overflow = '';
+    // Kosongkan nomor tujuan begitu invoice ditutup.
+    document.getElementById('inv-nomor').textContent = '';
+    document.getElementById('salin-invoice').setAttribute('data-salin', '');
+    orderBtn.focus();
+  }
+  orderBtn.addEventListener('click', bukaInvoice);
+  document.getElementById('tutup-invoice').addEventListener('click', tutupInvoice);
+  document.getElementById('invoice-kembali').addEventListener('click', tutupInvoice);
+  invoiceEl.addEventListener('click', function (e) {
+    if (e.target === invoiceEl) tutupInvoice();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && invoiceEl.classList.contains('buka')) tutupInvoice();
+  });
+
 
 
   // --- Pencarian + chip kategori katalog ---
